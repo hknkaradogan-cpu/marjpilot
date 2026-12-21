@@ -53,7 +53,7 @@ class _HomePageState extends State<HomePage> {
         const Text('pilot',style:TextStyle(color:green,fontWeight:FontWeight.w900)),
       ]),actions:[IconButton(onPressed:()=>_msg('Bildirimler yakında aktif olacak.'),icon:const Icon(Icons.notifications_none)),const Padding(padding:EdgeInsets.only(right:16),child:CircleAvatar(backgroundColor:Color(0xFFE0F3EC),child:Text('MP',style:TextStyle(color:green))))]),
       drawer: wide ? null : Drawer(child:_nav()),
-      body:Row(children:[if(wide) SizedBox(width:230,child:_nav()),Expanded(child:_page())]),
+      body:SafeArea(bottom:true,child:Row(children:[if(wide) SizedBox(width:230,child:_nav()),Expanded(child:_page())])),
       floatingActionButton: tab==1||tab==2||tab==3 ? FloatingActionButton.extended(backgroundColor:green,foregroundColor:Colors.white,onPressed:_add,label:Text(tab==1?'Yeni görev':tab==2?'Müşteri ekle':'Personel ekle'),icon:const Icon(Icons.add)) : null,
     );
   }
@@ -64,7 +64,7 @@ class _HomePageState extends State<HomePage> {
     const Spacer(),Container(width:double.infinity,padding:const EdgeInsets.all(14),decoration:BoxDecoration(color:bg,borderRadius:BorderRadius.circular(12)),child:const Text('MarjPilot MVP\nPrototip verilerle çalışır.',style:TextStyle(fontSize:12,color:Colors.blueGrey))),
   ]));
 
-  Widget _page()=>SingleChildScrollView(padding:const EdgeInsets.all(20),child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:1100),child:switch(tab){0=>_dashboard(),1=>_jobs(),2=>_customers(),3=>_people(),_=>_finance()}));
+  Widget _page()=>SingleChildScrollView(padding:const EdgeInsets.fromLTRB(20,20,20,44),child:ConstrainedBox(constraints:const BoxConstraints(maxWidth:1100),child:switch(tab){0=>_dashboard(),1=>_jobs(),2=>_customers(),3=>_people(),_=>_finance()}));
   Widget _heading(String t,String s)=>Padding(padding:const EdgeInsets.only(bottom:18),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(t,style:const TextStyle(fontSize:25,fontWeight:FontWeight.w800,color:navy)),const SizedBox(height:5),Text(s,style:const TextStyle(color:Colors.blueGrey))]));
   Widget _metric(String label,String value,IconData icon,Color color,String foot)=>SizedBox(width:245,child:Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Icon(icon,color:color),const Spacer(),Text(foot,style:const TextStyle(fontSize:10,color:Colors.blueGrey))]),const SizedBox(height:15),Text(value,style:const TextStyle(fontSize:23,fontWeight:FontWeight.w800,color:navy)),Text(label,style:const TextStyle(color:Colors.blueGrey,fontSize:12))]))));
   Widget _dashboard()=>Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
