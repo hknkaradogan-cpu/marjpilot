@@ -96,7 +96,7 @@ class _HomePageState extends State<HomePage> {
     final c=TextEditingController();final label=tab==1?'Görev adı':tab==2?'Müşteri adı':'Personel adı';
     final value=await showDialog<String>(context:context,builder:(ctx)=>AlertDialog(title:Text(label),content:TextField(controller:c,autofocus:true,decoration:InputDecoration(hintText:label)),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('Vazgeç')),FilledButton(onPressed:()=>Navigator.pop(ctx,c.text.trim()),child:const Text('Kaydet'))]));
     if(value==null||value.isEmpty)return;
-    setState(()=>{if(tab==1)jobs.insert(0,Job(value,customers.isEmpty?'Müşteri seçilmedi':customers.first,people.isEmpty?'Atanmadı':people.first,TimeOfDay.now().format(context),'Bekliyor'));if(tab==2)customers.add(value);if(tab==3)people.add(value);});
+    setState(() { if(tab==1) jobs.insert(0,Job(value,customers.isEmpty?'Müşteri seçilmedi':customers.first,people.isEmpty?'Atanmadı':people.first,TimeOfDay.now().format(context),'Bekliyor')); if(tab==2) customers.add(value); if(tab==3) people.add(value); });
   }
   Future<void> _addExpense()async{
     final c=TextEditingController();final v=await showDialog<String>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Yeni gider'),content:TextField(controller:c,keyboardType:TextInputType.number,decoration:const InputDecoration(labelText:'Tutar (TL)')),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('Vazgeç')),FilledButton(onPressed:()=>Navigator.pop(ctx,c.text),child:const Text('Kaydet'))]));
